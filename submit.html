@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit New Project</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      color: #1f2937;
+    }
+
+    .navbar {
+      height: 55px;
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 70px;
+      font-size: 14px;
+    }
+
+    .navbar h3 {
+      color: #2563eb;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #374151;
+    }
+
+    .page {
+      max-width: 620px;
+      margin: 35px auto;
+    }
+
+    .page h2 {
+      font-size: 22px;
+      margin-bottom: 5px;
+    }
+
+    .page p {
+      color: #6b7280;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      margin-bottom: 15px;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .upload-box {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .upload-box input {
+      margin-bottom: 0;
+    }
+
+    .upload-btn {
+      border: 1px solid #d1d5db;
+      background: white;
+      padding: 10px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .cancel {
+      flex: 1;
+      background: #f9fafb;
+      border: 1px solid #d1d5db;
+      padding: 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .submit {
+      flex: 1;
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <h3>Student Project Outcome Analysis and Ranking System</h3>
+    <a href="projects.html">← Back to Dashboard</a>
+  </div>
+
+  <div class="page">
+    <h2>Submit New Project</h2>
+    <p>Fill all required fields to submit your project</p>
+
+    <div class="card">
+      <label>Project Title *</label>
+      <input type="text" value="Driver Safety Monitoring System">
+
+      <label>Project Description *</label>
+      <textarea rows="4">Using different types of sensors to detect the health and safety measures for drivers</textarea>
+
+      <div class="row">
+        <div>
+          <label>Domain *</label>
+          <select>
+            <option>Internet of Things</option>
+            <option>Artificial Intelligence</option>
+            <option>Web Development</option>
+            <option>Data Science</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Team Members</label>
+          <input type="text" value="Anusha, Lavanya, Sandhya">
+        </div>
+      </div>
+
+      <label>GitHub Repository URL</label>
+      <input type="text" placeholder="https://github.com/username/repo">
+
+      <label>Demo Video URL</label>
+      <input type="text" placeholder="https://drive.google.com/demo-link">
+
+      <label>Project Document</label>
+      <div class="upload-box">
+        <input type="text" value="Choose file or report - final.pdf">
+        <button class="upload-btn">Upload</button>
+      </div>
+
+      <div class="buttons">
+        <button class="cancel" onclick="window.location.href='projects.html'">Cancel</button>
+        <button class="submit" onclick="window.location.href='evaluation.html'">Submit & Evaluate</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

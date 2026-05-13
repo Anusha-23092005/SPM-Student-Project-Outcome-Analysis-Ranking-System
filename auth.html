@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+  <title>Create Account</title>
+  <style>
+    body{margin:0;font-family:Arial;background:#f8fafc;color:#111827}
+    .nav{height:52px;background:white;border-bottom:1px solid #e5e7eb;text-align:center;font-size:12px;padding-top:15px}
+    .box{width:310px;margin:70px auto;text-align:center}
+    .logo{font-size:30px}
+    h3{font-size:15px;margin:5px 0;color:#111827}
+    .tabs{display:flex;background:#eef2f7;border-radius:7px;margin:18px 0}
+    .tabs button{flex:1;border:0;padding:9px;background:transparent;font-size:12px}
+    .tabs .active{background:white;border-radius:7px}
+    .card{background:white;border:1px solid #e5e7eb;border-radius:10px;padding:18px;text-align:left}
+    h4{margin:0;font-size:15px}
+    p{font-size:11px;color:#6b7280;margin:4px 0 14px}
+    label{font-size:11px;font-weight:bold;display:block;margin:10px 0 5px}
+    input[type=text],input[type=email],input[type=password]{
+      width:100%;box-sizing:border-box;padding:9px;border:1px solid #d1d5db;border-radius:6px;font-size:12px
+    }
+    .role{font-size:11px;margin:8px 0}
+    .btn{width:100%;background:#2563eb;color:white;border:0;border-radius:6px;padding:10px;margin-top:14px;font-size:12px;font-weight:bold}
+    .terms{text-align:center;font-size:10px;color:#6b7280;margin-top:14px}
+  </style>
+</head>
+<body>
+
+<div class="nav">qualitative-score-hub by Sandhya</div>
+
+<div class="box">
+  <div class="logo">🎓</div>
+  <h3>Student Project Outcome Analysis<br>and Ranking System</h3>
+
+  <div class="tabs">
+    <button>Login</button>
+    <button class="active">Sign Up</button>
+  </div>
+
+  <div class="card">
+    <h4>Create Account</h4>
+    <p>Sign up to start evaluating projects</p>
+
+    <label>Role</label>
+    <div class="role">
+      <input type="radio" name="role"> Student
+      <input type="radio" name="role" checked> Faculty
+    </div>
+
+    <label>Full Name</label>
+    <input type="text" value="John">
+
+    <label>Email</label>
+    <input type="email" value="john@gmail.com">
+
+    <label>Password</label>
+    <input type="password" value="123456">
+
+    <label>Confirm Password</label>
+    <input type="password" value="123456">
+
+    <button class="btn" onclick="window.location.href='dashboard.html'">Create Account</button>
+  </div>
+
+  <div class="terms">
+    By continuing, you agree to our Terms of Service and Privacy Policy
+  </div>
+</div>
+
+</body>
+</html>

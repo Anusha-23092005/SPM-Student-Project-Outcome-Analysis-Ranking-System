@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Project Review Dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #ffffff;
+      font-family: Arial, sans-serif;
+      color: #222;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .brand {
+      color: #155e75;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .stat-card {
+      border-radius: 12px;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .controls {
+      background: transparent;
+      padding: 12px 0;
+      border-radius: 10px;
+    }
+
+    .table-card {
+      background: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .badge-pill {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .badge-high {
+      background: #e6ffed;
+      color: #0f7a3e;
+    }
+
+    .badge-medium {
+      background: #fff7e6;
+      color: #b85b00;
+    }
+
+    .badge-low {
+      background: #f5f7ff;
+      color: #2b46b0;
+    }
+
+    .status-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .status-reviewed {
+      background: #eefaf1;
+      color: #007a3d;
+    }
+
+    .status-pending {
+      background: #fff8e6;
+      color: #b76a00;
+    }
+
+    .search-input {
+      min-width: 260px;
+    }
+
+    .btn-flat {
+      background: transparent;
+      border: 0;
+      color: #374151;
+    }
+
+    @media (max-width: 768px) {
+      .search-input {
+        min-width: 100%;
+        margin-bottom: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container-fluid">
+
+    <div class="topbar mb-4">
+      <div>
+        <div class="brand">Student Project Outcome Analysis and Ranking System</div>
+        <div class="text-muted small">qualitative-score-hub by Sandhya</div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <a href="#" class="text-decoration-none small text-muted">Messages</a>
+        <a href="#" class="text-decoration-none small text-muted">Faculty Dashboard</a>
+        <a href="#" class="btn btn-outline-secondary btn-sm">Logout</a>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div>
+        <h3 class="mb-0">Project Review Dashboard</h3>
+        <div class="text-muted small">Review and modify student project evaluations</div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-label">Total Projects</div>
+          <div class="stat-value" id="totalProjects">0</div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-label">Pending Review</div>
+          <div class="stat-value text-warning" id="pendingProjects">0</div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-label">Reviewed</div>
+          <div class="stat-value text-success" id="reviewedProjects">0</div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-label">High Impact</div>
+          <div class="stat-value text-primary" id="highImpactCount">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls d-flex flex-wrap align-items-center gap-2 mb-4">
+      <input id="searchBox" class="form-control form-control-sm search-input" placeholder="Search projects or students..." />
+
+      <select id="domainFilter" class="form-select form-select-sm" style="width:180px;">
+        <option value="">Filter by Domain</option>
+        <option value="Health">Health</option>
+        <option value="Environment">Environment</option>
+        <option value="Education">Education</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <select id="statusFilter" class="form-select form-select-sm" style="width:160px;">
+        <option value="">Filter by Status</option>
+        <option value="pending">pending</option>
+        <option value="reviewed">reviewed</option>
+      </select>
+
+      <div class="ms-auto d-flex gap-2">
+        <button id="exportBtn" class="btn btn-outline-secondary btn-sm">Export CSV</button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <h5 class="mb-3">
+        Project Submissions
+        <small class="text-muted">— Review and manage student evaluations</small>
+      </h5>
+
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr class="text-muted small">
+              <th>Project</th>
+              <th>Student</th>
+              <th>Domain</th>
+              <th>IPI</th>
+              <th>IQ</th>
+              <th>FVD</th>
+              <th>4P</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="projectsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const projectsData = [
+      {
+        project: "AI-Powered Healthcare Chatbot",
+        student: "John Doe",
+        domain: "Health",
+        IPI: "High",
+        IQ: "Medium",
+        FVD: "High",
+        P4: "High",
+        status: "reviewed"
+      },
+      {
+        project: "Smart Waste Management System",
+        student: "Jane Smith",
+        domain: "Environment",
+        IPI: "High",
+        IQ: "High",
+        FVD: "Medium",
+        P4: "High",
+        status: "pending"
+      },
+      {
+        project: "Educational Platform for Rural Areas",
+        student: "Mike Johnson",
+        domain: "Education",
+        IPI: "High",
+        IQ: "Medium",
+        FVD: "Medium",
+        P4: "Medium",
+        status: "pending"
+      }
+    ];
+
+    function metricBadgeClass(value) {
+      if (!value) return "badge-pill badge-low";
+
+      const v = value.toLowerCase();
+
+      if (v === "high") return "badge-pill badge-high";
+      if (v === "medium") return "badge-pill badge-medium";
+
+      return "badge-pill badge-low";
+    }
+
+    function statusClass(status) {
+      if (status === "reviewed") return "status-pill status-reviewed";
+      if (status === "pending") return "status-pill status-pending";
+
+      return "status-pill";
+    }
+
+    function escapeHtml(text) {
+      if (text === null || text === undefined) return "";
+
+      return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderTable(filterText = "", domain = "", status = "") {
+      const tbody = document.getElementById("projectsTbody");
+      tbody.innerHTML = "";
+
+      const ft = filterText.trim().toLowerCase();
+
+      const filtered = projectsData.filter(project => {
+        if (domain && project.domain !== domain) return false;
+        if (status && project.status !== status) return false;
+
+        if (ft) {
+          return (
+            project.project.toLowerCase().includes(ft) ||
+            project.student.toLowerCase().includes(ft) ||
+            project.domain.toLowerCase().includes(ft)
+          );
+        }
+
+        return true;
+      });
+
+      filtered.forEach((project, index) => {
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+          <td>
+            <div style="font-weight:600;">${escapeHtml(project.project)}</div>
+            <div class="small text-muted">${escapeHtml(project.domain)} • ${escapeHtml(project.student)}</div>
+          </td>
+          <td>${escapeHtml(project.student)}</td>
+          <td><span class="small text-muted">${escapeHtml(project.domain)}</span></td>
+          <td><span class="${metricBadgeClass(project.IPI)}">${escapeHtml(project.IPI)}</span></td>
+          <td><span class="${metricBadgeClass(project.IQ)}">${escapeHtml(project.IQ)}</span></td>
+          <td><span class="${metricBadgeClass(project.FVD)}">${escapeHtml(project.FVD)}</span></td>
+          <td><span class="${metricBadgeClass(project.P4)}">${escapeHtml(project.P4)}</span></td>
+          <td><span class="${statusClass(project.status)}">${escapeHtml(project.status)}</span></td>
+          <td>
+            <button class="btn btn-sm btn-flat" data-action="review" data-idx="${index}">
+              Review
+            </button>
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("totalProjects").textContent = projectsData.length;
+      document.getElementById("pendingProjects").textContent =
+        projectsData.filter(project => project.status === "pending").length;
+      document.getElementById("reviewedProjects").textContent =
+        projectsData.filter(project => project.status === "reviewed").length;
+      document.getElementById("highImpactCount").textContent =
+        projectsData.filter(project => project.IPI === "High" || project.P4 === "High").length;
+    }
+
+    function applyFilters() {
+      renderTable(
+        document.getElementById("searchBox").value,
+        document.getElementById("domainFilter").value,
+        document.getElementById("statusFilter").value
+      );
+    }
+
+    document.getElementById("searchBox").addEventListener("input", applyFilters);
+    document.getElementById("domainFilter").addEventListener("change", applyFilters);
+    document.getElementById("statusFilter").addEventListener("change", applyFilters);
+
+    document.querySelector("table").addEventListener("click", event => {
+      const button = event.target.closest('[data-action="review"]');
+
+      if (!button) return;
+
+      const index = Number(button.getAttribute("data-idx"));
+
+      if (Number.isFinite(index) && projectsData[index]) {
+        projectsData[index].status =
+          projectsData[index].status === "pending" ? "reviewed" : "pending";
+
+        applyFilters();
+      }
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const header = ["Project", "Student", "Domain", "IPI", "IQ", "FVD", "4P", "Status"];
+
+      const rows = projectsData.map(project => [
+        project.project,
+        project.student,
+        project.domain,
+        project.IPI,
+        project.IQ,
+        project.FVD,
+        project.P4,
+        project.status
+      ]);
+
+      const csvContent = [header, ...rows]
+        .map(row => row.map(cell => `"${String(cell).replaceAll('"', '""')}"`).join(","))
+        .join("\n");
+
+      const blob = new Blob([csvContent], {
+        type: "text/csv;charset=utf-8;"
+      });
+
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "projects_export.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      URL.revokeObjectURL(url);
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

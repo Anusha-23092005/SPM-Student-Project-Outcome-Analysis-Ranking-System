@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Self Evaluation</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f8fafc;
+      color: #111827;
+    }
+
+    .navbar {
+      height: 55px;
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 90px;
+      font-size: 13px;
+    }
+
+    .navbar h3 {
+      color: #2563eb;
+      font-size: 13px;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #374151;
+      font-size: 12px;
+    }
+
+    .page {
+      width: 560px;
+      margin: 30px auto;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 0 0 4px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 18px;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    .progress {
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #2563eb;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      padding: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .green { background: #22c55e; }
+    .purple { background: #8b5cf6; }
+    .orange { background: #f97316; }
+    .cyan { background: #14b8a6; }
+
+    .card-title h4 {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .card-title p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .question {
+      margin-bottom: 13px;
+    }
+
+    .question-title {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      color: #374151;
+      margin: 4px 0;
+    }
+
+    input[type="radio"] {
+      margin-right: 6px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+      margin-bottom: 40px;
+    }
+
+    .save {
+      flex: 1;
+      background: white;
+      border: 1px solid #d1d5db;
+      padding: 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .submit {
+      flex: 1;
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <h3>Student Project Outcome Analysis and Ranking System</h3>
+    <a href="projects.html">← Back to Dashboard</a>
+  </div>
+
+  <div class="page">
+    <h2>Project Self-Evaluation</h2>
+    <p class="subtitle">Evaluate your project using multiple ranking models</p>
+
+    <div class="progress-row">
+      <span>Progress</span>
+      <span id="progressText">0% completed</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon green">IPI</div>
+        <div class="card-title">
+          <h4>Impact Potential Index</h4>
+          <p>Assess social, environmental, and technological impact</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Social Benefit</div>
+        <label><input type="radio" name="social" onchange="updateProgress()"> High - Significant positive social impact</label>
+        <label><input type="radio" name="social" onchange="updateProgress()"> Medium - Moderate social benefit</label>
+        <label><input type="radio" name="social" onchange="updateProgress()"> Low - Limited impact</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Environmental Contribution</div>
+        <label><input type="radio" name="environment" onchange="updateProgress()"> High - Major environmental benefits</label>
+        <label><input type="radio" name="environment" onchange="updateProgress()"> Medium - Some environmental value</label>
+        <label><input type="radio" name="environment" onchange="updateProgress()"> Low - Minimal environmental impact</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Technological Advancement</div>
+        <label><input type="radio" name="technology" onchange="updateProgress()"> High - Cutting-edge technology</label>
+        <label><input type="radio" name="technology" onchange="updateProgress()"> Medium - Modern tech implementation</label>
+        <label><input type="radio" name="technology" onchange="updateProgress()"> Low - Basic technology use</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Community Outreach</div>
+        <label><input type="radio" name="community" onchange="updateProgress()"> High - Wide community reach</label>
+        <label><input type="radio" name="community" onchange="updateProgress()"> Medium - Moderate reach</label>
+        <label><input type="radio" name="community" onchange="updateProgress()"> Low - Limited reach</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon purple">IQ</div>
+        <div class="card-title">
+          <h4>Innovation Quotient</h4>
+          <p>Measure creativity and novelty</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Originality of Concept</div>
+        <label><input type="radio" name="originality" onchange="updateProgress()"> High - Completely unique approach</label>
+        <label><input type="radio" name="originality" onchange="updateProgress()"> Medium - Some innovation elements</label>
+        <label><input type="radio" name="originality" onchange="updateProgress()"> Low - Conventional approach</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Problem Novelty</div>
+        <label><input type="radio" name="novelty" onchange="updateProgress()"> High - Addresses unexplored problem</label>
+        <label><input type="radio" name="novelty" onchange="updateProgress()"> Medium - New angle on known issue</label>
+        <label><input type="radio" name="novelty" onchange="updateProgress()"> Low - Common problem</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Creativity of Implementation</div>
+        <label><input type="radio" name="creativity" onchange="updateProgress()"> High - Highly creative solution</label>
+        <label><input type="radio" name="creativity" onchange="updateProgress()"> Medium - Moderately creative</label>
+        <label><input type="radio" name="creativity" onchange="updateProgress()"> Low - Basic approach</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Risk-taking & Experimentation</div>
+        <label><input type="radio" name="risk" onchange="updateProgress()"> High - Bold experimentation</label>
+        <label><input type="radio" name="risk" onchange="updateProgress()"> Medium - Some experimentation</label>
+        <label><input type="radio" name="risk" onchange="updateProgress()"> Low - Safe approach</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon orange">FVD</div>
+        <div class="card-title">
+          <h4>Feasibility Viability Desirability</h4>
+          <p>Evaluate practicality and market fit</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Feasibility</div>
+        <label><input type="radio" name="feasibility" onchange="updateProgress()"> High - Easy implementation</label>
+        <label><input type="radio" name="feasibility" onchange="updateProgress()"> Medium - Requires effort</label>
+        <label><input type="radio" name="feasibility" onchange="updateProgress()"> Low - Difficult implementation</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Viability</div>
+        <label><input type="radio" name="viability" onchange="updateProgress()"> High - Strong sustainability</label>
+        <label><input type="radio" name="viability" onchange="updateProgress()"> Medium - Possible with support</label>
+        <label><input type="radio" name="viability" onchange="updateProgress()"> Low - Uncertain future</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Desirability</div>
+        <label><input type="radio" name="desirability" onchange="updateProgress()"> High - Strong demand</label>
+        <label><input type="radio" name="desirability" onchange="updateProgress()"> Medium - Moderate demand</label>
+        <label><input type="radio" name="desirability" onchange="updateProgress()"> Low - Limited demand</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon cyan">4P</div>
+        <div class="card-title">
+          <h4>4P Model</h4>
+          <p>Comprehensive evaluation framework</p>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Purpose</div>
+        <label><input type="radio" name="purpose" onchange="updateProgress()"> High - Highly relevant problem</label>
+        <label><input type="radio" name="purpose" onchange="updateProgress()"> Medium - Moderately relevant</label>
+        <label><input type="radio" name="purpose" onchange="updateProgress()"> Low - Less critical problem</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Process</div>
+        <label><input type="radio" name="process" onchange="updateProgress()"> High - Excellent planning</label>
+        <label><input type="radio" name="process" onchange="updateProgress()"> Medium - Good process</label>
+        <label><input type="radio" name="process" onchange="updateProgress()"> Low - Weak process</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Performance</div>
+        <label><input type="radio" name="performance" onchange="updateProgress()"> High - Excellent results</label>
+        <label><input type="radio" name="performance" onchange="updateProgress()"> Medium - Good results</label>
+        <label><input type="radio" name="performance" onchange="updateProgress()"> Low - Basic output</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">Potential</div>
+        <label><input type="radio" name="potential" onchange="updateProgress()"> High - Strong scalability</label>
+        <label><input type="radio" name="potential" onchange="updateProgress()"> Medium - Some potential</label>
+        <label><input type="radio" name="potential" onchange="updateProgress()"> Low - Limited scalability</label>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="save">Save Progress</button>
+      <button class="submit" onclick="window.location.href='auth.html'">Submit Evaluation</button>
+    </div>
+  </div>
+
+  <script>
+    function updateProgress() {
+      const totalGroups = document.querySelectorAll('.question').length;
+      const selectedGroups = new Set();
+
+      document.querySelectorAll('input[type="radio"]:checked').forEach(input => {
+        selectedGroups.add(input.name);
+      });
+
+      const percent = Math.round((selectedGroups.size / totalGroups) * 100);
+
+      document.getElementById("progressBar").style.width = percent + "%";
+      document.getElementById("progressText").innerText = percent + "% completed";
+    }
+  </script>
+
+</body>
+</html>
